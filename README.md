@@ -235,6 +235,11 @@ val template = FaceDetector.template(bitmap, face)      // 1040 bytes
 val score = FaceDetector.similarity(templateA, templateB)
 ```
 
+Detector tuning (`patchMode`, `patchSize`, `detectionThreshold`, `maxFaces`,
+`keepPartialFaces`) lives on the engine `FaceRecognitionSDK.DetectOptions` —
+Luxand defaults `fast` / `640` / `0.64` / `100` / trim edge faces. See
+[doc.faceplugin.com](https://doc.faceplugin.com) (Android Engine API).
+
 **3. Enroll and identify (1:N)**
 
 ```kotlin
