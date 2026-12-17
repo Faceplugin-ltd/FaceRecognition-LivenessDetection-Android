@@ -95,6 +95,8 @@ FaceRecognition-LivenessDetection-Android/
     └── facerecognitionsdk.aar
 ```
 
+Use this packaged AAR. The five face models (detection, landmarks, attributes, recognition, liveness) are embedded in its assets. Android does not use the server deepfake pack.
+
 The engine is about 80 MB, so use [ABI splits or an app bundle](https://developer.android.com/studio/build/configure-apk-splits) for release builds.
 
 ## Run the demo
@@ -236,8 +238,8 @@ val score = FaceDetector.similarity(templateA, templateB)
 ```
 
 Detector tuning (`patchMode`, `patchSize`, `detectionThreshold`, `maxFaces`,
-`keepPartialFaces`) lives on the engine `FaceRecognitionSDK.DetectOptions` —
-Luxand defaults `fast` / `640` / `0.64` / `100` / trim edge faces. See
+`keepPartialFaces`) lives on the engine `FaceRecognitionSDK.DetectOptions`.
+Defaults are `fast` / `640` / `0.64` / `100` / trim edge faces. See
 [doc.faceplugin.com](https://doc.faceplugin.com) (Android Engine API).
 
 **3. Enroll and identify (1:N)**
